@@ -225,7 +225,7 @@ function makeCxPdf(keep){
 function backupObj(){return{app:(MODE==='h'?'hidro':'couve'),v:2,em:new Date().toISOString(),cargas:cargas,gastos:gastos,clis:clis,prods:prods,pp:pp,qs:qs,gcats:gcats,bp:bp,lastPrice:lastPrice,grec:grec,cx:cx,cxs:cxS,cxon:cxOn,pix:pix,logo:(lgCur===LOGO?undefined:(lgCur||'none')),co:coName()}}
 function saveBackup(){var s=JSON.stringify(backupObj()),name=(MODE==='h'?'hidro':'couve')+'-backup.json';
  try{var blob=new Blob([s],{type:'application/json'}),file=new File([blob],name,{type:'application/json'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).catch(function(){});return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){});return}
   if(window.claude){claude.use('downloads').then(function(dl){if(dl)dl.save({filename:name,data:s});else prompt('Copie:',s)}).catch(function(){prompt('Copie:',s)});return}
   var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
  catch(e){prompt('Copie:',s)}}
