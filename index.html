@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hidro Teixeira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v3.png"><link rel="icon" href="icon-v3.png">
-<meta name="app-version" content="2026-11-13j"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
+<meta name="app-version" content="2026-12-17a"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
 <script>(function(){var m="c";try{m=localStorage.getItem("app-mode")==="h"?"h":"c"}catch(e){}document.documentElement.setAttribute("data-m",m);if(m==="h"){var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content","#06100F")}})()</script>
 <style>
 :root{--bg:#070D0A;--card:#0E1713;--bd:#1A2922;--tx:#EAF2ED;--mut:#8FA699;--pri:#5EE0A0;--onpri:#03180D;--hero:#0B3B28;--ok:#5EE0A0;--warn:#F0BE63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -267,7 +267,7 @@ function openCxS(){var ym=shiftM(today().slice(0,7),cxm),so=cxSobra(ym);
  $('#sh').classList.add('open');setTimeout(function(){$('#cxsv').focus()},50)}
 function cleanObs(){return String(pdfObs||'').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/[^\n\u0020-\u00ff]/g,'').trim()}
 function makeCxPdf(keep){
- pdfCx=true;if(!keep){pdfObs='';pdfCxSai=true}
+ pdfCx=true;pdfKind='';if(!keep){pdfObs='';pdfCxSai=true}
  var st=keep?$('#pvb').scrollTop:0,ym=shiftM(today().slice(0,7),cxm),
  srt=function(a,b){return String(a.d).localeCompare(String(b.d))||String(a.id).localeCompare(String(b.id))},
  X={ym:ym,half:cxHalf,noSai:!pdfCxSai,so:cxF(cxSobra(ym)),en:cxF(cxEnt(ym)),sa:cxF(cxSai(ym)),pend:cxF(tot(cargas.filter(function(c){return !c.ok})).v),
@@ -472,7 +472,7 @@ function wrapTxt(t,mw,sz){var out=[];String(t).replace(/\r/g,'').split('\n').for
  ws.forEach(function(w){while(tw(w,sz,0)>mw){var k=w.length;while(k>1&&tw(w.slice(0,k),sz,0)>mw)k--;if(ln){out.push(ln);ln=''}out.push(w.slice(0,k));w=w.slice(k)}
  var tr=ln?ln+' '+w:w;if(tw(tr,sz,0)>mw){if(ln)out.push(ln);ln=w}else ln=tr});if(ln)out.push(ln)});return out}
 function pdfLayout(groups,meta){
- var pages=[],cur,y,NP=!!meta.np,QX=NP?340:235,QS=NP?340:250,PX=126,TT=meta.cx?'Fechamento do mês':'Relatório de cargas';
+ var pages=[],cur,y,NP=!!meta.np,QX=NP?340:235,QS=NP?340:250,PX=126,TT=(meta.cx||meta.fe)?'Fechamento do mês':meta.an?'Relatório anual '+meta.an.year:'Relatório de cargas';
  function T(x,yy,t,sz,b,c,al){cur.push({k:'t',x:x,y:yy,s:String(t).replace(/\u00a0/g,' '),sz:sz,b:b?1:0,c:c||C_TX,al:al||'l'})}
  function P(d,f){cur.push({k:'p',d:d,f:f})}
  function R(x,yy,w,h,f,r){P(rr(x,yy,w,h,r),f)}
@@ -482,7 +482,7 @@ function pdfLayout(groups,meta){
    if(lg){var sc=Math.min(70/lg.h,96/lg.w),bw=Math.round(lg.w*sc),bh=Math.round(lg.h*sc),by=Math.round((100-bh)/2);R(PM,by,bw,bh,lg.bg,9);cur.push({k:'i',x:PM,y:by,w:bw,h:bh,r:9,img:lg});tx0=PM+bw+16}
    var cn=coName();T(tx0,cn?46:54,TT,20,1,[255,255,255]);if(cn)T(tx0,64,cn,10,0,[187,247,208]);
    T(PW-PM,42,'EMITIDO EM',7,1,[187,247,208],'r');T(PW-PM,58,fdate(today()),12,1,[255,255,255],'r');y=120}
-  else{R(0,0,PW,34,C_DK);R(0,34,PW,2,C_LG);T(PM,22,TT,10,1,[255,255,255]);T(PW-PM,22,meta.cx?monthName(meta.cx.ym):meta.buyer+'  |  '+fdate(meta.rf)+' a '+fdate(meta.rt),8,0,[187,247,208],'r');y=56}}
+  else{R(0,0,PW,34,C_DK);R(0,34,PW,2,C_LG);T(PM,22,TT,10,1,[255,255,255]);T(PW-PM,22,meta.cx?monthName(meta.cx.ym):meta.fe?monthName(meta.fe.ym):meta.an?String(meta.an.year):meta.buyer+'  |  '+fdate(meta.rf)+' a '+fdate(meta.rt),8,0,[187,247,208],'r');y=56}}
  function gh(name,n){R(PM,y,4,18,C_GN,2);T(PM+12,y+13.5,name,13,1,C_DK);if(n!=null)T(PW-PM,y+13,n+(n===1?' carga':' cargas'),9,0,C_GR,'r');y+=28}
  function th(){R(PM,y,CW,22,C_DK,4);T(PM+10,y+14.5,'DATA',8,1,[255,255,255]);if(MODE==='h')T(PX,y+14.5,'PRODUTO',8,1,[255,255,255]);T(QX,y+14.5,'QUANTIDADE',8,1,[255,255,255],'r');if(!NP){T(330,y+14.5,'PREÇO UN.',8,1,[255,255,255],'r');T(440,y+14.5,'VALOR',8,1,[255,255,255],'r');T(466,y+14.5,'SITUAÇÃO',8,1,[255,255,255])}y+=22}
  function drawObs(){
@@ -502,7 +502,55 @@ function pdfLayout(groups,meta){
   if(!rows.length){T(PM+10,y+16,'Nenhum lançamento neste mês.',9,0,C_GR);y+=26}
   rows.forEach(function(r,i){if(y>PH-80)np(false);if(i%2)R(PM,y,CW,24,C_ZB);if(dt)T(PM+10,y+16,fdate(r.d),10,0,C_TX);T(lx,y+16,String(r.t).slice(0,48),10,0,C_TX);T(PW-PM-10,y+16,brl(r.v),10,1,C_TX,'r');y+=24});
   if(y>PH-70)np(false);R(PM,y+4,CW,30,C_TT,6);T(PM+10,y+23,'Total',10.5,1,C_DK);T(PW-PM-10,y+23,brl(total),10.5,1,col,'r');y+=46}
- if(meta.cx){var X=meta.cx,RD=[185,28,28],ka=X.noSai?[['ENTROU',brl(X.en),C_GN]]:[['SOBRA ANTERIOR',brl(X.so),C_DK],['ENTROU',brl(X.en),C_GN],['SAIU',brl(X.sa),RD],['SALDO ATUAL',brl(X.sd),C_DK]],kw=(CW-(ka.length-1)*9)/ka.length,ix2=PM;
+ var fit=function(s,mw,sz,b){s=String(s);while(s.length>1&&tw(s,sz,b)>mw)s=s.slice(0,-1);return s};
+  if(meta.fe){var F=meta.fe,RD=[185,28,28],WH=[255,255,255],cw2=(CW-12)/2,xr=PM+cw2+12,nn=Math.max(F.ent.length,F.sai.length,1),ri;
+   T(PM,y+8,'MÊS: '+monthName(F.ym)+'     |     Entrou = todas as cargas do mês ('+num(F.q)+' un.)     |     A receber: '+brl(F.pend),8.5,0,C_GR);y+=26;
+   var fh=function(){R(PM,y,cw2,22,C_GN,4);T(PM+10,y+14.5,'ENTROU - FREGUÊS',8,1,WH);T(PM+cw2-92,y+14.5,'UND',8,1,WH,'r');T(PM+cw2-10,y+14.5,'VALOR',8,1,WH,'r');R(xr,y,cw2,22,RD,4);T(xr+10,y+14.5,'SAIU - DESCRIÇÃO',8,1,WH);T(xr+cw2-10,y+14.5,'VALOR',8,1,WH,'r');y+=22};
+   fh();
+   if(!F.ent.length)T(PM+10,y+16,'Nenhuma carga neste mês.',9,0,C_GR);
+   if(!F.sai.length)T(xr+10,y+16,'Nenhum gasto neste mês.',9,0,C_GR);
+   for(ri=0;ri<nn;ri++){if(y>PH-120){np(false);fh()}
+    var fe1=F.ent[ri],fs1=F.sai[ri];
+    if(ri%2){if(fe1)R(PM,y,cw2,24,C_ZB);if(fs1)R(xr,y,cw2,24,C_ZB)}
+    if(fe1){T(PM+10,y+16,fit(fe1.n,cw2-150,10),10,0,C_TX);T(PM+cw2-92,y+16,num(fe1.q),10,0,C_TX,'r');T(PM+cw2-10,y+16,brl(fe1.v),10,1,C_TX,'r')}
+    if(fs1){T(xr+10,y+16,fdate(fs1.d).slice(0,5),9,0,C_GR);T(xr+44,y+16,fit(fs1.t,cw2-44-76,10),10,0,C_TX);T(xr+cw2-10,y+16,brl(fs1.v),10,1,C_TX,'r')}
+    y+=24}
+   if(y>PH-130)np(false);
+   R(PM,y+4,cw2,30,C_TT,6);T(PM+10,y+23,'Total',10.5,1,C_DK);T(PM+cw2-92,y+23,num(F.q),10.5,1,C_DK,'r');T(PM+cw2-10,y+23,brl(F.en),10.5,1,C_GN,'r');
+   R(xr,y+4,cw2,30,[253,236,236],6);T(xr+10,y+23,'Total',10.5,1,C_DK);T(xr+cw2-10,y+23,brl(F.sa),10.5,1,RD,'r');y+=52;
+   if(y>PH-90)np(false);
+   var fk=[['SOBRA ANTERIOR',brl(F.so),C_DK],['ENTROU',brl(F.en),C_GN],['SAIU',brl(F.sa),RD],['SALDO ATUAL',brl(F.sd),F.sd<0?RD:C_DK]],fkw=(CW-27)/4,fkx=PM;
+   fk.forEach(function(k){R(fkx,y,fkw,52,C_BG,7);R(fkx+9,y+10,3,32,k[2],1.5);T(fkx+20,y+21,k[0],7,1,C_GR);T(fkx+20,y+40,k[1],11,1,k[2]);fkx+=fkw+9});
+   y+=64;
+   if(!F.hasSo){T(PM,y+8,'Sobra do mês anterior não informada: considerada R$ 0,00.',8.5,0,C_GR);y+=22}
+   drawObs();drawFoot();return pages}
+  if(meta.an){var A=meta.an,RD=[185,28,28],WH=[255,255,255],MA=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],X0=PM+112,mw=(CW-112-80)/12,TR=PM+CW-8,ai;
+   var nf=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})},
+   mxr=function(i){return X0+mw*(i+1)-4},
+   sm=function(a){return a.reduce(function(s2,v){return s2+v},0)},
+   ah=function(){R(PM,y,CW,22,C_GN,4);T(PM+10,y+14.5,'ENTROU - FREGUÊS',8,1,WH);for(var i=0;i<12;i++)T(mxr(i),y+14.5,MA[i],8,1,WH,'r');T(TR,y+14.5,'TOTAL',8,1,WH,'r');y+=22},
+   arow=function(lb,v,q,bg,col,bold,h){if(y>PH-(h+50)){np(false);ah()}
+    if(bg)R(PM,y,CW,h,bg);
+    var y1=q?y+13:y+h/2+3.5;
+    T(PM+10,q?y+19:y+h/2+4,fit(lb,100,9,bold),9,bold,col||C_TX);
+    for(var i=0;i<12;i++){if(v[i]){T(mxr(i),y1,nf(v[i]),8,bold,col||C_TX,'r');if(q&&q[i])T(mxr(i),y+24,num(q[i])+' un.',7,0,C_GR,'r')}else T(mxr(i),y1,'-',8,0,C_GR,'r')}
+    T(TR,y1,nf(sm(v)),8.5,1,col||C_TX,'r');if(q)T(TR,y+24,num(sm(q))+' un.',7,0,C_GR,'r');
+    Ln(PM,y+h,PW-PM,y+h,[225,230,227],0.5);y+=h};
+   T(PM,y+8,'Valores em R$ e unidades vendidas em cada mês.',8.5,0,C_GR);y+=22;
+   ah();
+   if(!A.rows.length){T(PM+10,y+16,'Nenhuma carga neste ano.',9,0,C_GR);y+=26}
+   A.rows.forEach(function(r,i){arow(r.n,r.v,r.q,i%2?C_ZB:null,C_TX,0,30)});
+   arow('Total que entrou',A.ent,A.entq,C_TT,C_DK,1,30);
+   y+=12;
+   arow('Despesas',A.sai,null,[253,236,236],RD,1,26);
+   y+=12;
+   var res=A.ent.map(function(v,i){return Math.round((v-A.sai[i])*100)/100}),rt2=Math.round((sm(A.ent)-sm(A.sai))*100)/100;
+   if(y>PH-90)np(false);
+   R(PM,y,CW,28,C_BG);T(PM+10,y+18,'Resultado do mês',9,1,C_DK);
+   for(ai=0;ai<12;ai++){var rv=res[ai];if(A.ent[ai]||A.sai[ai])T(mxr(ai),y+18,(rv<0?'-':'')+nf(Math.abs(rv)),8,1,rv<0?RD:C_DK,'r');else T(mxr(ai),y+18,'-',8,0,C_GR,'r')}
+   T(TR,y+18,(rt2<0?'-':'')+nf(Math.abs(rt2)),8.5,1,rt2<0?RD:C_DK,'r');y+=40;
+   drawObs();drawFoot();return pages}
+  if(meta.cx){var X=meta.cx,RD=[185,28,28],ka=X.noSai?[['ENTROU',brl(X.en),C_GN]]:[['SOBRA ANTERIOR',brl(X.so),C_DK],['ENTROU',brl(X.en),C_GN],['SAIU',brl(X.sa),RD],['SALDO ATUAL',brl(X.sd),C_DK]],kw=(CW-(ka.length-1)*9)/ka.length,ix2=PM;
   ka.forEach(function(k){R(ix2,y,kw,52,C_BG,7);R(ix2+9,y+10,3,32,k[2],1.5);T(ix2+20,y+21,k[0],7,1,C_GR);T(ix2+20,y+40,k[1],11,1,k[2]);ix2+=kw+9});
   y+=64;T(PM,y+8,'MÊS: '+monthName(X.ym)+(X.half?'  (valores: sua metade)':'')+'     |     A receber das cargas'+(X.noSai?'':' (não entra no saldo)')+': '+brl(X.pend),8.5,0,C_GR);y+=30;
   cxTable('Entrou',X.ent,X.en,C_GN,'QUEM PAGOU',0);if(!X.noSai)cxTable('Saiu',X.sai,X.sa,RD,'DESCRIÇÃO',1);
@@ -583,7 +631,7 @@ function pdfBytes(pages){
    var w=tw(e.s,e.sz,e.b),X=e.al==='r'?e.x-w:e.al==='c'?e.x-w/2:e.x;
    return 'BT /'+(e.b?'F2':'F1')+' '+e.sz+' Tf '+col(e.c)+' rg '+n2(X)+' '+n2(PH-e.y)+' Td ('+pe(e.s)+') Tj ET'+(e.s2?'\nBT /F1 8 Tf '+col(C_GR)+' rg '+n2(X+w+6)+' '+n2(PH-e.y)+' Td ('+pe(e.s2)+') Tj ET':'')});
   var cs=ops.join('\n');
-  objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 '+(5+pages.length*2)+' 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
+  objs[5+i*2]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+PW+' '+PH+'] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> /XObject << /Im1 '+(5+pages.length*2)+' 0 R >> >> /Contents '+(6+i*2)+' 0 R >>';
   objs[6+i*2]='<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream'});
  var imgE=null;pages.forEach(function(pg){pg.forEach(function(e){if(e.k==='i'&&!imgE)imgE=e})});
  if(imgE){var lb=atob(imgE.img.b64);objs[5+pages.length*2]='<< /Type /XObject /Subtype /Image /Width '+imgE.img.w+' /Height '+imgE.img.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+lb.length+' >>\nstream\n'+lb+'\nendstream'}
@@ -614,7 +662,7 @@ function sendPdf(){
  catch(e){alert('Não foi possível enviar o PDF neste aparelho.')}}
 var pdfNp=false,pdfObs='',pdfCx=false,pdfRp=false,pdfCxSai=true;
 function makePdf(keep){
- pdfCx=false;
+ pdfCx=false;pdfKind='';
  if(!keep){pdfNp=false;pdfObs='';pdfRp=false}
  var st=keep?$('#pvb').scrollTop:0;
  var l=repList().filter(function(c){return rst==='p'?!c.ok:rst==='o'?!!c.ok:true});
@@ -626,6 +674,66 @@ function makePdf(keep){
  var slug=String(rb==='all'?'todos':rb).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'');
  pvName='Relatório'+(rb==='all'?'':' '+String(rb).replace(/[\\\/:*?"<>|]+/g,' ').trim())+'.pdf';pvU8=pdfBytes(pages);
  $('#pvb').innerHTML=pages.map(svgPage).join('');$('#pv').style.display='flex';$('#pvb').scrollTop=st;$('#pvobs').value=pdfObs;document.querySelectorAll('[data-pvp]').forEach(function(b){b.parentNode.style.display='';b.classList.toggle('on',(b.dataset.pvp==='0')===pdfNp)});$('#pvss').style.display='none';document.querySelectorAll('[data-pvr]').forEach(function(b){b.parentNode.style.display=MODE==='h'?'':'none';b.classList.toggle('on',(b.dataset.pvr==='1')===pdfRp)})}
+
+var pdfKind='',fmm=0,fyy=0,fechBack=false;
+function reMake(){if(pdfKind==='fe')makeFechPdf(true);else if(pdfKind==='an')makeAnualPdf(true);else if(pdfCx)makeCxPdf(true);else makePdf(true)}
+function r2(v){return Math.round(v*100)/100}
+function pfEnt(ym){return r2(cargas.filter(function(c){return String(c.d).slice(0,7)===ym}).reduce(function(a,c){return a+c.q*c.p},0))}
+function pfSobra(ym){var ks=Object.keys(cxS).filter(function(k){return k<=ym}).sort();if(!ks.length)return 0;var k=ks[ks.length-1],v=+cxS[k],g=0;while(k<ym&&g++<600){v+=pfEnt(k)-cxSai(k);k=shiftM(k,1)}return r2(v)}
+function pvShow(pages,keep,st){$('#pvb').innerHTML=pages.map(svgPage).join('');$('#pv').style.display='flex';$('#pvb').scrollTop=keep?st:0;$('#pvobs').value=pdfObs;
+ document.querySelectorAll('[data-pvp],[data-pvr]').forEach(function(b){b.parentNode.style.display='none'});$('#pvss').style.display='none'}
+function makeFechPdf(keep){
+ pdfCx=false;pdfKind='fe';if(!keep)pdfObs='';
+ var st=keep?$('#pvb').scrollTop:0,ym=shiftM(today().slice(0,7),fmm),
+ L=cargas.filter(function(c){return String(c.d).slice(0,7)===ym}),by={};
+ L.forEach(function(c){var k=c.b||'Sem comprador';by[k]=by[k]||{n:k,q:0,v:0};by[k].q+=c.q;by[k].v+=c.q*c.p});
+ var ent=Object.keys(by).map(function(k){var o=by[k];o.v=r2(o.v);return o}).sort(function(a,b){return b.v-a.v}),
+ sai=gastos.filter(function(g){return String(g.d).slice(0,7)===ym}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||String(a.id).localeCompare(String(b.id))}).map(function(g){return{d:g.d,t:[g.c,g.n].filter(Boolean).join(' - ')||'Gasto',v:g.v}});
+ if(!ent.length&&!sai.length){alert('Nenhuma carga ou gasto neste mês.');return}
+ var tt=tot(L),en=r2(tt.v),sa=r2(sai.reduce(function(a,g){return a+g.v},0)),so=pfSobra(ym),
+ X={ym:ym,ent:ent,sai:sai,en:en,sa:sa,so:so,sd:r2(so+en-sa),q:tt.q,pend:r2(tot(L.filter(function(c){return !c.ok})).v),hasSo:cxHasSobra(ym)};
+ var pages=pdfLayout([],{fe:X,rf:ym+'-01',rt:ym+'-28',buyer:'',np:false,obs:cleanObs()});
+ pvName='Fechamento '+monthName(ym)+'.pdf';pvU8=pdfBytes(pages);pvShow(pages,keep,st)}
+function makeAnualPdf(keep){
+ pdfCx=false;pdfKind='an';if(!keep)pdfObs='';
+ var st=keep?$('#pvb').scrollTop:0,yr=String(parseInt(today().slice(0,4),10)+fyy),
+ z=function(){return[0,0,0,0,0,0,0,0,0,0,0,0]},by={},ent=z(),entq=z(),sai=z();
+ cargas.filter(function(c){return String(c.d).slice(0,4)===yr}).forEach(function(c){var m=parseInt(String(c.d).slice(5,7),10)-1,k=c.b||'Sem comprador',o=by[k]||(by[k]={n:k,v:z(),q:z(),t:0});o.v[m]+=c.q*c.p;o.q[m]+=c.q;o.t+=c.q*c.p;ent[m]+=c.q*c.p;entq[m]+=c.q});
+ gastos.filter(function(g){return String(g.d).slice(0,4)===yr}).forEach(function(g){sai[parseInt(String(g.d).slice(5,7),10)-1]+=g.v});
+ var rows=Object.keys(by).map(function(k){var o=by[k];o.v=o.v.map(r2);return o}).sort(function(a,b){return b.t-a.t});
+ ent=ent.map(r2);sai=sai.map(r2);
+ if(!rows.length&&!sai.some(function(v){return v>0})){alert('Nenhuma carga ou gasto neste ano.');return}
+ var oW=PW,oH=PH,oC=CW,pages;
+ try{PW=842;PH=595;CW=770;
+  pages=pdfLayout([],{an:{year:yr,rows:rows,ent:ent,entq:entq,sai:sai},rf:yr+'-01-01',rt:yr+'-12-31',buyer:'',np:false,obs:cleanObs()});
+  pvName='Relatório anual '+yr+'.pdf';pvU8=pdfBytes(pages);
+  $('#pvb').innerHTML=pages.map(svgPage).join('')}
+ finally{PW=oW;PH=oH;CW=oC}
+ $('#pv').style.display='flex';$('#pvb').scrollTop=keep?st:0;$('#pvobs').value=pdfObs;
+ document.querySelectorAll('[data-pvp],[data-pvr]').forEach(function(b){b.parentNode.style.display='none'});$('#pvss').style.display='none'}
+function icp(p,z){z=z||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'}
+function fechSheet(){var ym=shiftM(today().slice(0,7),fmm),L=cargas.filter(function(c){return String(c.d).slice(0,7)===ym}),t=tot(L),sa=cxSai(ym),so=pfSobra(ym),sd=r2(so+r2(t.v)-sa);
+ $('#shc').innerHTML='<div class="row sp"><h1>Fechamento do mês</h1><button class="xc" data-close="1" aria-label="Fechar">'+icp('M6 6l12 12M18 6L6 18')+'</button></div>'
+ +'<div class="mnav" style="margin-top:8px"><button class="mb" data-fmn="-1" aria-label="Mês anterior"'+(fmm<=-60?' disabled':'')+'>'+icp('M15 6l-6 6 6 6')+'</button><b>'+monthName(ym)+'</b><button class="mb" data-fmn="1" aria-label="Próximo mês"'+(fmm>=0?' disabled':'')+'>'+icp('M9 6l6 6-6 6')+'</button></div>'
+ +'<div class="card" style="padding:0 14px"><button class="cb" data-fsb="1"><span class="row sp"><span>Sobra do mês anterior '+icp('M4 20h4l10-10-4-4L4 16v4zM13 7l4 4',14)+'</span><b>'+brl(so)+'</b></span></button>'
+ +'<div class="cb"><span class="row sp"><span>(+) Entrou · '+num(t.q)+' un.</span><b style="color:var(--ok)">'+brl(r2(t.v))+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><span>(−) Saiu</span><b style="color:#ef6b61">'+brl(sa)+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><b>Saldo atual</b><b>'+brl(sd)+'</b></span></div></div>'
+ +'<div class="cap">'+(cxHasSobra(ym)?'Entrou = todas as cargas lançadas no mês. Toque na sobra para ajustar o valor.':'Sobra não informada: toque nela para informar o valor que veio de antes.')+'</div>'
+ +'<button class="btn" data-fgo="1">Gerar PDF</button>';
+ $('#sh').classList.add('open')}
+function anualSheet(){var yr=String(parseInt(today().slice(0,4),10)+fyy),
+ L=cargas.filter(function(c){return String(c.d).slice(0,4)===yr}),t=tot(L),sa=r2(gastos.filter(function(g){return String(g.d).slice(0,4)===yr}).reduce(function(a,g){return a+g.v},0));
+ $('#shc').innerHTML='<div class="row sp"><h1>Relatório anual</h1><button class="xc" data-close="1" aria-label="Fechar">'+icp('M6 6l12 12M18 6L6 18')+'</button></div>'
+ +'<div class="mnav" style="margin-top:8px"><button class="mb" data-fyn="-1" aria-label="Ano anterior"'+(fyy<=-5?' disabled':'')+'>'+icp('M15 6l-6 6 6 6')+'</button><b>'+yr+'</b><button class="mb" data-fyn="1" aria-label="Próximo ano"'+(fyy>=0?' disabled':'')+'>'+icp('M9 6l6 6-6 6')+'</button></div>'
+ +'<div class="card" style="padding:0 14px"><div class="cb"><span class="row sp"><span>Entrou no ano · '+num(t.q)+' un.</span><b style="color:var(--ok)">'+brl(r2(t.v))+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><span>Saiu no ano</span><b style="color:#ef6b61">'+brl(sa)+'</b></span></div></div>'
+ +'<div class="cap">O PDF mostra quanto cada comprador pegou em cada mês (valor e unidades) e as despesas de cada mês.</div>'
+ +'<button class="btn" data-fago="1">Gerar PDF</button>';
+ $('#sh').classList.add('open')}
+function pdfTiles(){var st='width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;border-color:var(--pri)',ic=function(p){return '<span style="color:var(--pri)">'+icp(p,24)+'</span>'};
+ return '<div class="tiles" style="margin-top:14px"><button class="tile" data-fpdf="m" style="'+st+'">'+ic('M14 3v4a1 1 0 001 1h4M17 21H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2zM9 13h6M9 17h4')+'<b style="display:block;font-size:14px;margin-top:8px">Fechamento do mês</b><small>PDF · entrou e saiu</small></button>'
+ +'<button class="tile" data-fpdf="a" style="'+st+'">'+ic('M8 3v4M16 3v4M4 9h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z')+'<b style="display:block;font-size:14px;margin-top:8px">Relatório anual</b><small>PDF · mês a mês</small></button></div>'}
 function repHTML(){
  var l=repList(),t=tot(l),pend=tot(l.filter(function(c){return !c.ok})),rec=tot(l.filter(function(c){return c.ok})),ym=shiftM(today().slice(0,7),rmo),h,
  ic=function(p,z){z=z||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'},
@@ -669,7 +777,7 @@ function render(){applyRec();if(view==='cx'&&!cxOn)view='home';var h='';
   h+='<h1>Olá, '+NAME+'</h1><div style="color:var(--mut);font-size:14px;margin-top:2px">'+g+'! '+(MODE==='h'?'Veja a produção da estufa.':'Veja a couve colhida.')+'</div>'+bkCard()+sulBanner()+'<div class="seg" style="margin-top:18px"><button data-p="t" class="'+(per==='t'?'on':'')+'">Total</button><button data-p="d" class="'+(per==='d'?'on':'')+'">Dia</button><button data-p="w" class="'+(per==='w'?'on':'')+'">Semana</button><button data-p="m" class="'+(per==='m'?'on':'')+'">Mês</button></div>'+
   (MODE==='h'?'<div class="card hero"><small>A receber — '+pl+'</small><div class="huge">'+brl(tp.v)+'</div><div class="hr"></div><div><small>Colhido '+pl+'</small><div class="mid">'+num(t.q)+' un.</div></div></div>':'<div class="card hero"><small>Sua parte a receber (metade) — '+pl+'</small><div class="huge">'+brl(tp.v/2)+'</div><div class="hr"></div><div class="row sp"><div><small>Total a receber</small><div class="mid">'+brl(tp.v)+'</div></div><div style="text-align:right"><small>Colhido '+pl+'</small><div class="mid">'+num(t.q)+' un.</div></div></div></div>')+
   '<div class="card row sp"><div><small class="pill">Ainda a receber (geral)</small><div style="font-size:20px;font-weight:700;color:var(--warn)">'+brl(pend.v)+'</div></div>'+(MODE==='h'?'':'<div class="pill" style="text-align:right">metade<br><b style="color:var(--tx);font-size:14px">'+brl(pend.v/2)+'</b></div>')+'</div>'+weekChartHTML()+
-  (MODE==='h'?prodSumHTML(l,pl):'')+bh}
+  (MODE==='h'?prodSumHTML(l,pl):'')+bh+pdfTiles()}
  else if(view==='list'){h+='<div class="lhead"><h1>Cargas</h1><button class="ibtn'+(sres?' on':'')+'" data-sr="1" aria-label="Buscar">'+SI+'</button></div>'+(sres?'<label class="srch" style="margin-top:0">'+SI+'<input id="sq" aria-label="Buscar" placeholder="'+(MODE==='h'?'Buscar produto, comprador ou observação':'Buscar comprador ou observação')+'" value="'+esc(qtxt)+'" autocomplete="off"></label>':'')+'<div id="lres">'+listRes()+'</div>'}
  else if(view==='rep'){h+=repHTML()}
  else if(view==='cx'){h+=cxHTML()}
@@ -689,7 +797,7 @@ function showAdded(){var a=added[0];$('#fmsg').innerHTML=a?'<div class="okmsg">�
 function closeSheet(){$('#sh').classList.remove('open')}
 document.addEventListener('input',function(e){if(e.target.id==='fq'||e.target.id==='fp')upd();else if(e.target.id==='sq'){qtxt=e.target.value;var lr=$('#lres');if(lr)lr.innerHTML=listRes()}});
 document.addEventListener('click',function(e){var t=e.target,bt=t.closest&&t.closest('button');if(bt&&bt.closest)t=bt;var d=t.dataset||{};
- if(t.id==='sh'||t.id==='fcx'||t.closest('[data-close]'))return closeSheet();
+ if(t.id==='sh'||t.id==='fcx'||t.closest('[data-close]')){fechBack=false;return closeSheet()}
  if(d.dd){var x=new Date($('#fd').value+'T12:00:00');if(isNaN(x))x=new Date(today()+'T12:00:00');x.setDate(x.getDate()+parseInt(d.dd,10));$('#fd').value=x.toISOString().slice(0,10);return}
  if(d.b!==undefined){buyer=(buyer===d.b)?'':d.b;$('#fbs').innerHTML=buyerHTML();if(!editId&&buyer&&bp[buyer]){$('#fp').value=bp[buyer];upd()}return}
  if(d.nb){var n1=addCli($('#fnb').value);if(n1){buyer=n1;$('#fbs').innerHTML=buyerHTML();$('#fnb').value=''}return}
@@ -729,10 +837,10 @@ document.addEventListener('click',function(e){var t=e.target,bt=t.closest&&t.clo
  if(d.cxb!==undefined){var cwi=$('#cxw');cwi.value=(cwi.value.trim().toLowerCase()===d.cxb.toLowerCase())?'':d.cxb;$('#cxbs').innerHTML=cxChips();return}
  if(d.cxsb){return openCxS()}
  if(d.cxall){if(d.cxall==='e')cxE=!cxE;else cxG=!cxG;return render()}
- if(d.cxrs){var rym=shiftM(today().slice(0,7),cxm);delete cxS[rym];saveCxS();closeSheet();return render()}
+ if(d.cxrs){var rym=shiftM(today().slice(0,7),cxm);delete cxS[rym];saveCxS();closeSheet();render();if(fechBack){fechBack=false;fechSheet()}return}
  if(d.cxdel){if(confirm('Remover esta entrada?')){cx=cx.filter(function(x){return x.id!==d.cxdel});saveCx();closeSheet();render()}return}
  if(t.id==='cxs'){var cv=pnum($('#cxv').value);if(!(cv>0)){$('#cxv').focus();return}var cw=$('#cxw').value.trim(),cd=(cxFm||today().slice(0,7))+'-01',co=cx.filter(function(x){return x.id===cxEd})[0],cn={id:co?co.id:uid(),d:cd,w:cw,v:cv};if(co)cx[cx.indexOf(co)]=cn;else cx.push(cn);saveCx();var tdm=today().slice(0,7),cdm=cd.slice(0,7);cxm=Math.max(-60,(parseInt(cdm.slice(0,4),10)-parseInt(tdm.slice(0,4),10))*12+parseInt(cdm.slice(5,7),10)-parseInt(tdm.slice(5,7),10));closeSheet();return render()}
- if(t.id==='cxss'){var sv=pnum($('#cxsv').value);if(!isFinite(sv)){$('#cxsv').focus();return}cxS[shiftM(today().slice(0,7),cxm)]=Math.round(sv*100)/100;saveCxS();closeSheet();return render()}
+ if(t.id==='cxss'){var sv=pnum($('#cxsv').value);if(!isFinite(sv)){$('#cxsv').focus();return}cxS[shiftM(today().slice(0,7),cxm)]=Math.round(sv*100)/100;saveCxS();closeSheet();render();if(fechBack){fechBack=false;fechSheet()}return}
  if(d.gnc){var gn=addGcat($('#gnc').value);if(gn){gcat=gn;$('#gcs').innerHTML=gcatHTML();$('#gnc').value=''}return}
  if(d.gdd){var gx=new Date($('#gd').value+'T12:00:00');if(isNaN(gx))gx=new Date(today()+'T12:00:00');gx.setDate(gx.getDate()+parseInt(d.gdd,10));$('#gd').value=gx.toISOString().slice(0,10);return}
  if(t.id==='gs'){var gv=pnum($('#gv').value);if(!(gv>0)){$('#gv').focus();return}if(!gcat){alert('Escolha uma categoria.');return}
@@ -770,11 +878,17 @@ document.addEventListener('click',function(e){var t=e.target,bt=t.closest&&t.clo
  if(t.id==='upd'){var um=$('#updmsg');um.textContent='Verificando…';
   fetch(location.pathname,{cache:'reload'}).then(function(r){return r.text()}).then(function(tx){var mt=tx.match(/name="app-version" content="([^"]+)"/),nv=mt?mt[1]:'';
    if(nv&&nv!==appV()){um.textContent='Nova versão encontrada. Atualizando…';setTimeout(function(){location.replace(location.pathname+'?v='+Date.now())},700)}else{um.textContent='Você já está na versão mais recente.'}}).catch(function(){um.textContent='Sem conexão. Tente de novo.'});return}
- if(d.pvx){closePv();return}
+ if(d.fpdf){fechBack=false;if(d.fpdf==='m'){fmm=0;fechSheet()}else{fyy=0;anualSheet()}return}
+if(d.fmn){fmm=Math.min(0,Math.max(-60,fmm+parseInt(d.fmn,10)));return fechSheet()}
+if(d.fyn){fyy=Math.min(0,Math.max(-5,fyy+parseInt(d.fyn,10)));return anualSheet()}
+if(d.fsb){fechBack=true;cxm=fmm;return openCxS()}
+if(d.fgo){closeSheet();return makeFechPdf()}
+if(d.fago){closeSheet();return makeAnualPdf()}
+if(d.pvx){closePv();return}
  if(d.pvp!==undefined){pdfNp=d.pvp==='0';makePdf(true);return}
  if(d.pvq!==undefined){pdfCxSai=d.pvq==='1';makeCxPdf(true);return}
  if(d.pvr!==undefined){pdfRp=d.pvr==='1';makePdf(true);return}
- if(d.pvs){var ov=$('#pvobs').value;if(ov!==pdfObs){pdfObs=ov;(pdfCx?makeCxPdf(true):makePdf(true))}sendPdf();return}
+ if(d.pvs){var ov=$('#pvobs').value;if(ov!==pdfObs){pdfObs=ov;reMake()}sendPdf();return}
  if(d.pdf){makePdf();return}
  if(d.rpo){rpo=!rpo;return render()}
  if(d.rp){rpo=false;if(d.rp==='w')rwo=0;setRp(d.rp);return render()}
@@ -798,7 +912,7 @@ document.addEventListener('click',function(e){var t=e.target,bt=t.closest&&t.clo
  if(t.id==='exp'){saveBackup();lbSet();render();return}
  if(t.id==='cp'){var sj=JSON.stringify(backupObj());if(navigator.clipboard)navigator.clipboard.writeText(sj).then(function(){lbSet();alert('Backup copiado!');render()},function(){prompt('Copie:',sj)});else prompt('Copie:',sj);return}
 });
-document.addEventListener('change',function(e){var i=e.target.id;if(e.target.dataset&&e.target.dataset.bpi!==undefined){var bn=e.target.dataset.bpi,bv=String(e.target.value||'').trim();if(bv)bp[bn]=bv;else delete bp[bn];saveBp();return}if(i==='cxon'){cxOn=!!e.target.checked;saveCxOn();if(!cxOn&&view==='cx')view='home';render();return}if(i==='pvobs'){pdfObs=e.target.value;(pdfCx?makeCxPdf(true):makePdf(true))}else if(i==='rfi'){rf=e.target.value;render()}else if(i==='rti'){rt=e.target.value;render()}else if(i==='fbsel'){fb=e.target.value;render()}else if(i==='lgf'){var f2=e.target.files&&e.target.files[0];if(f2)lgFile(f2)}else if(i==='rfile'){var f=e.target.files&&e.target.files[0];if(f){var fr=new FileReader();fr.onload=function(){var r2=restoreData(String(fr.result));$('#rmsg').textContent=r2.msg;if(r2.ok)render()};fr.onerror=function(){$('#rmsg').textContent='Não consegui ler o arquivo.'};fr.readAsText(f)}}});
+document.addEventListener('change',function(e){var i=e.target.id;if(e.target.dataset&&e.target.dataset.bpi!==undefined){var bn=e.target.dataset.bpi,bv=String(e.target.value||'').trim();if(bv)bp[bn]=bv;else delete bp[bn];saveBp();return}if(i==='cxon'){cxOn=!!e.target.checked;saveCxOn();if(!cxOn&&view==='cx')view='home';render();return}if(i==='pvobs'){pdfObs=e.target.value;reMake()}else if(i==='rfi'){rf=e.target.value;render()}else if(i==='rti'){rt=e.target.value;render()}else if(i==='fbsel'){fb=e.target.value;render()}else if(i==='lgf'){var f2=e.target.files&&e.target.files[0];if(f2)lgFile(f2)}else if(i==='rfile'){var f=e.target.files&&e.target.files[0];if(f){var fr=new FileReader();fr.onload=function(){var r2=restoreData(String(fr.result));$('#rmsg').textContent=r2.msg;if(r2.ok)render()};fr.onerror=function(){$('#rmsg').textContent='Não consegui ler o arquivo.'};fr.readAsText(f)}}});
 if('serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
 (function(){var w=document.getElementById('msw');w.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.dataset.md===MODE)});w.addEventListener('click',function(e){var b=e.target.closest('button[data-md]');if(!b||b.dataset.md===MODE)return;try{localStorage.setItem('app-mode',b.dataset.md)}catch(x){}location.reload()})})();
 render();
