@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hidro Teixeira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v3.png"><link rel="icon" href="icon-v3.png">
-<meta name="app-version" content="2026-12-17a"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
+<meta name="app-version" content="2026-12-17b"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
 <script>(function(){var m="c";try{m=localStorage.getItem("app-mode")==="h"?"h":"c"}catch(e){}document.documentElement.setAttribute("data-m",m);if(m==="h"){var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content","#06100F")}})()</script>
 <style>
 :root{--bg:#070D0A;--card:#0E1713;--bd:#1A2922;--tx:#EAF2ED;--mut:#8FA699;--pri:#5EE0A0;--onpri:#03180D;--hero:#0B3B28;--ok:#5EE0A0;--warn:#F0BE63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -783,7 +783,7 @@ function render(){applyRec();if(view==='cx'&&!cxOn)view='home';var h='';
  else if(view==='cx'){h+=cxHTML()}
  else if(view==='gas'){h+=gastosHTML()}
  else if(view==='med'){h+=medHTML()}
- else{h+=(MODE==='h'?prodCard():'')+cliCard()+qsCard()+gcatCard()+cxCard()+logoCard()+pixCard()+'<div class="card"><b>Seus dados</b><p style="color:var(--mut);margin:6px 0 0">As cargas ficam salvas neste aparelho. Faça backup de vez em quando.</p></div>'+
+ else{h+=updCard()+(MODE==='h'?prodCard():'')+cliCard()+qsCard()+gcatCard()+cxCard()+logoCard()+pixCard()+'<div class="card"><b>Seus dados</b><p style="color:var(--mut);margin:6px 0 0">As cargas ficam salvas neste aparelho. Faça backup de vez em quando.</p></div>'+
   '<div class="card"><b>Backup</b><div style="color:var(--mut);font-size:13px;margin:4px 0 10px">Guarda cargas, gastos, compradores e atalhos. Salve de vez em quando em um lugar seguro.'+(lbGet()?' Último backup: '+fdate(lbGet())+'.':'')+'</div><button class="btn ghost" id="exp">Baixar backup</button><div style="height:8px"></div><button class="btn ghost" id="cp">Copiar backup</button><div style="height:8px"></div><button class="btn ghost" id="rst">Restaurar backup</button></div>'}
  $('#app').innerHTML=h;sulDot();document.querySelectorAll('nav button').forEach(function(b){b.classList.toggle('on',b.dataset.v===view||(view==='cx'&&b.dataset.v==='rep'))});$('#fab').style.display=(view==='cfg'||view==='rep'||view==='cx')?'none':''}
 function openForm(id){editId=id||null;added=[];var c=cargas.filter(function(x){return x.id===id})[0]||{};
