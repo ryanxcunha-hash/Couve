@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hidro Teixeira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v3.png"><link rel="icon" href="icon-v3.png">
-<meta name="app-version" content="2026-12-17n"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
+<meta name="app-version" content="2026-12-17o"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
 <script>(function(){var m="c";try{m=localStorage.getItem("app-mode")==="h"?"h":"c"}catch(e){}document.documentElement.setAttribute("data-m",m);try{if(sessionStorage.getItem("nosp")){sessionStorage.removeItem("nosp");document.documentElement.setAttribute("data-nosp","1")}}catch(e){}setTimeout(function(){var q=document.getElementById("spl");if(q&&q.parentNode)q.parentNode.removeChild(q)},4000);if(m==="h"){var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content","#06100F")}})()</script>
 <style>
 :root{--bg:#070D0A;--card:#0E1713;--bd:#1A2922;--tx:#EAF2ED;--mut:#8FA699;--pri:#5EE0A0;--onpri:#03180D;--hero:#0B3B28;--ok:#5EE0A0;--warn:#F0BE63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -603,10 +603,10 @@ function pdfLayout(groups,meta){
    R(PM,y+4,cw2,30,C_TT,6);T(PM+10,y+23,'Total',10.5,1,C_DK);T(PM+cw2-92,y+23,num(F.q),10.5,1,C_DK,'r');T(PM+cw2-10,y+23,brl(F.en),10.5,1,C_GN,'r');
    R(xr,y+4,cw2,30,[253,236,236],6);T(xr+10,y+23,'Total',10.5,1,C_DK);T(xr+cw2-10,y+23,brl(F.sa),10.5,1,RD,'r');y+=52;
    if(y>PH-90)np(false);
-   var fk=[['SOBRA ANTERIOR',brl(F.so),C_DK],['ENTROU',brl(F.en),C_GN],['SAIU',brl(F.sa),RD],['SALDO ATUAL',brl(F.sd),F.sd<0?RD:C_DK]],fkw=(CW-27)/4,fkx=PM;
+   var lu=Math.round((F.en-F.sa)*100)/100,hf=Math.round(lu/2*100)/100,fk=F.half?[['ENTROU',brl(F.en),C_GN],['SAIU',brl(F.sa),RD],['LUCRO DO MÊS',brl(lu),lu<0?RD:C_DK],['METADE DO LUCRO',brl(hf),hf<0?RD:C_GN]]:[['SOBRA ANTERIOR',brl(F.so),C_DK],['ENTROU',brl(F.en),C_GN],['SAIU',brl(F.sa),RD],['SALDO ATUAL',brl(F.sd),F.sd<0?RD:C_DK]],fkw=(CW-27)/4,fkx=PM;
    fk.forEach(function(k){R(fkx,y,fkw,52,C_BG,7);R(fkx+9,y+10,3,32,k[2],1.5);T(fkx+20,y+21,k[0],7,1,C_GR);T(fkx+20,y+40,k[1],11,1,k[2]);fkx+=fkw+9});
    y+=64;
-   if(!F.hasSo){T(PM,y+8,'Sobra do mês anterior não informada: considerada R$ 0,00.',8.5,0,C_GR);y+=22}
+   if(F.half){T(PM,y+8,'Lucro do mês = entrou - saiu. Cada um fica com '+brl(hf)+'.',8.5,0,C_GR);y+=22}else if(!F.hasSo){T(PM,y+8,'Sobra do mês anterior não informada: considerada R$ 0,00.',8.5,0,C_GR);y+=22}
    drawObs();drawFoot();return pages}
   if(meta.an){var A=meta.an,RD=[185,28,28],WH=[255,255,255],MA=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],X0=PM+112,mw=(CW-112-80)/12,TR=PM+CW-8,ai;
    var nf=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})},
@@ -769,7 +769,7 @@ function makeFechPdf(keep){
  sai=gastos.filter(function(g){return String(g.d).slice(0,7)===ym}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||String(a.id).localeCompare(String(b.id))}).map(function(g){return{d:g.d,t:[g.c,g.n].filter(Boolean).join(' - ')||'Gasto',v:g.v}});
  if(!ent.length&&!sai.length){alert('Nenhuma carga ou gasto neste mês.');return}
  var tt=tot(L),en=r2(tt.v),sa=r2(sai.reduce(function(a,g){return a+g.v},0)),so=cxSobra(ym),
- X={ym:ym,ent:ent,sai:sai,en:en,sa:sa,so:so,sd:r2(so+en-sa),q:tt.q,pend:r2(tot(L.filter(function(c){return !c.ok})).v),hasSo:cxHasSobra(ym)};
+ X={ym:ym,ent:ent,sai:sai,en:en,sa:sa,so:so,sd:r2(so+en-sa),q:tt.q,pend:r2(tot(L.filter(function(c){return !c.ok})).v),hasSo:cxHasSobra(ym),half:MODE!=='h'};
  var pages=pdfLayout([],{fe:X,rf:ym+'-01',rt:ym+'-28',buyer:'',np:false,obs:cleanObs()});
  pvName='Fechamento '+monthName(ym)+'.pdf';pvU8=pdfBytes(pages);pvShow(pages,keep,st)}
 function makeAnualPdf(keep){
@@ -790,14 +790,20 @@ function makeAnualPdf(keep){
  $('#pv').style.display='flex';$('#pvb').scrollTop=keep?st:0;$('#pvobs').value=pdfObs;
  document.querySelectorAll('[data-pvp],[data-pvr]').forEach(function(b){b.parentNode.style.display='none'});0}
 function icp(p,z){z=z||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+p+'"/></svg>'}
-function fechSheet(){var ym=shiftM(today().slice(0,7),fmm),L=cargas.filter(function(c){return String(c.d).slice(0,7)===ym}),t=tot(L),sa=cxSai(ym),so=cxSobra(ym),sd=r2(so+r2(t.v)-sa);
+function fechSheet(){var ym=shiftM(today().slice(0,7),fmm),L=cargas.filter(function(c){return String(c.d).slice(0,7)===ym}),t=tot(L),sa=cxSai(ym),so=cxSobra(ym),sd=r2(so+r2(t.v)-sa),lu=r2(r2(t.v)-sa);
  $('#shc').innerHTML='<div class="row sp"><h1>Fechamento do mês</h1><button class="xc" data-close="1" aria-label="Fechar">'+icp('M6 6l12 12M18 6L6 18')+'</button></div>'
  +'<div class="mnav" style="margin-top:8px"><button class="mb" data-fmn="-1" aria-label="Mês anterior"'+(fmm<=-60?' disabled':'')+'>'+icp('M15 6l-6 6 6 6')+'</button><b>'+monthName(ym)+'</b><button class="mb" data-fmn="1" aria-label="Próximo mês"'+(fmm>=0?' disabled':'')+'>'+icp('M9 6l6 6-6 6')+'</button></div>'
- +'<div class="card" style="padding:0 14px"><button class="cb" data-fsb="1"><span class="row sp"><span>Sobra do mês anterior '+icp('M4 20h4l10-10-4-4L4 16v4zM13 7l4 4',14)+'</span><b>'+brl(so)+'</b></span></button>'
+ +(MODE!=='h'?'<div class="card" style="padding:0 14px"><div class="cb"><span class="row sp"><span>(+) Entrou · '+num(t.q)+' un.</span><b style="color:var(--ok)">'+brl(r2(t.v))+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><span>(−) Saiu</span><b style="color:#ef6b61">'+brl(sa)+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><span>Lucro do mês</span><b>'+brl(lu)+'</b></span></div>'
+ +'<div class="cb"><span class="row sp"><b>Metade do lucro (cada um)</b><b style="color:var(--ok)">'+brl(r2(lu/2))+'</b></span></div></div>'
+ +'<div class="cap">Lucro = entrou − saiu. Entrou = todas as cargas lançadas no mês.</div>'
+ :'<div class="card" style="padding:0 14px"><button class="cb" data-fsb="1"><span class="row sp"><span>Sobra do mês anterior '+icp('M4 20h4l10-10-4-4L4 16v4zM13 7l4 4',14)+'</span><b>'+brl(so)+'</b></span></button>'
  +'<div class="cb"><span class="row sp"><span>(+) Entrou · '+num(t.q)+' un.</span><b style="color:var(--ok)">'+brl(r2(t.v))+'</b></span></div>'
  +'<div class="cb"><span class="row sp"><span>(−) Saiu</span><b style="color:#ef6b61">'+brl(sa)+'</b></span></div>'
  +'<div class="cb"><span class="row sp"><b>Saldo atual</b><b>'+brl(sd)+'</b></span></div></div>'
  +'<div class="cap">'+(cxHasSobra(ym)?'Entrou = todas as cargas lançadas no mês. Toque na sobra para ajustar o valor.':'Sobra não informada: toque nela para informar o valor que veio de antes.')+'</div>'
+)
  +'<button class="cb" data-lk="'+ym+'" style="margin-top:6px"><span class="row sp"><span style="display:flex;align-items:center;gap:8px">'+icp('M7 11V8a5 5 0 0110 0v3M6 11h12v9H6z',18)+(locks[ym]?'Mês travado':'Travar este mês')+'</span><span style="color:var(--pri);font-weight:600">'+(locks[ym]?'Destravar':'Travar')+'</span></span></button><div class="cap">'+(locks[ym]?'Alterar cargas e gastos deste mês pede uma confirmação extra.':'Depois de fechar, trave o mês para não alterar sem querer.')+'</div>'
  +'<button class="btn" data-fgo="1">Gerar PDF</button>';
  $('#sh').classList.add('open')}
