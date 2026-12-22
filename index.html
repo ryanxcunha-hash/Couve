@@ -2,7 +2,7 @@
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Hidro Teixeira"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-v3.png"><link rel="icon" href="icon-v3.png">
-<meta name="app-version" content="2026-12-17o"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
+<meta name="app-version" content="2026-12-17p"><meta name="theme-color" content="#070D0A"><title>Hidro Teixeira</title>
 <script>(function(){var m="c";try{m=localStorage.getItem("app-mode")==="h"?"h":"c"}catch(e){}document.documentElement.setAttribute("data-m",m);try{if(sessionStorage.getItem("nosp")){sessionStorage.removeItem("nosp");document.documentElement.setAttribute("data-nosp","1")}}catch(e){}setTimeout(function(){var q=document.getElementById("spl");if(q&&q.parentNode)q.parentNode.removeChild(q)},4000);if(m==="h"){var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content","#06100F")}})()</script>
 <style>
 :root{--bg:#070D0A;--card:#0E1713;--bd:#1A2922;--tx:#EAF2ED;--mut:#8FA699;--pri:#5EE0A0;--onpri:#03180D;--hero:#0B3B28;--ok:#5EE0A0;--warn:#F0BE63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -607,6 +607,24 @@ function pdfLayout(groups,meta){
    fk.forEach(function(k){R(fkx,y,fkw,52,C_BG,7);R(fkx+9,y+10,3,32,k[2],1.5);T(fkx+20,y+21,k[0],7,1,C_GR);T(fkx+20,y+40,k[1],11,1,k[2]);fkx+=fkw+9});
    y+=64;
    if(F.half){T(PM,y+8,'Lucro do mês = entrou - saiu. Cada um fica com '+brl(hf)+'.',8.5,0,C_GR);y+=22}else if(!F.hasSo){T(PM,y+8,'Sobra do mês anterior não informada: considerada R$ 0,00.',8.5,0,C_GR);y+=22}
+   if(F.det&&F.det.length){y+=6;if(y>PH-170)np(false);
+    T(PM,y+10,'DIAS DE ENTREGA POR COMPRADOR',8.5,1,C_GR);y+=22;
+    F.det.forEach(function(g){
+     if(y>PH-170)np(false);
+     gh(g.name,g.list.length);th();
+     var q=0,v=0,pd=0;
+     g.list.forEach(function(c,i){
+      if(y>PH-80){np(false);gh(g.name+' (continuação)',null);th()}
+      var val=c.q*c.p,ds=fdate(c.d);q+=c.q;v+=val;if(!c.ok)pd+=val;
+      if(i%2)R(PM,y,CW,24,C_ZB);
+      T(PM+10,y+16,ds,10,0);cur[cur.length-1].s2=wd(c.d);if(c.pr)T(PX,y+16,String(c.pr).slice(0,13),9,0,C_TX);
+      T(QX,y+16,num(c.q)+' un.',10,0,C_TX,'r');T(330,y+16,brl(c.p),10,0,C_TX,'r');T(440,y+16,brl(val),10,1,C_TX,'r');
+      R(462,y+4.5,62,15,c.ok?[220,252,231]:[254,243,199],7.5);T(493,y+15,c.ok?'Recebido':'A receber',7.5,1,c.ok?[21,128,61]:C_AM,'c');
+      y+=24});
+     if(y>PH-70)np(false);
+     R(PM,y+4,CW,34,C_TT,6);T(PM+10,y+25,'Total',10.5,1,C_DK);T(QX,y+25,num(q)+' un.',10.5,1,C_DK,'r');T(440,y+25,brl(v),11,1,C_DK,'r');
+     T(PW-PM-10,y+18,'A RECEBER',6.5,1,C_GR,'r');T(PW-PM-10,y+31,brl(pd),9.5,1,C_AM,'r');
+     y+=52})}
    drawObs();drawFoot();return pages}
   if(meta.an){var A=meta.an,RD=[185,28,28],WH=[255,255,255],MA=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'],X0=PM+112,mw=(CW-112-80)/12,TR=PM+CW-8,ai;
    var nf=function(v){return v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})},
@@ -768,8 +786,9 @@ function makeFechPdf(keep){
  var ent=Object.keys(by).map(function(k){var o=by[k];o.v=r2(o.v);return o}).sort(function(a,b){return b.v-a.v}),
  sai=gastos.filter(function(g){return String(g.d).slice(0,7)===ym}).sort(function(a,b){return String(a.d).localeCompare(String(b.d))||String(a.id).localeCompare(String(b.id))}).map(function(g){return{d:g.d,t:[g.c,g.n].filter(Boolean).join(' - ')||'Gasto',v:g.v}});
  if(!ent.length&&!sai.length){alert('Nenhuma carga ou gasto neste mês.');return}
+ var dm={};L.forEach(function(c){var k=c.b||'Sem comprador';(dm[k]=dm[k]||[]).push(c)});var det=Object.keys(dm).map(function(k){var l=dm[k].slice().sort(function(a,b){return String(a.d).localeCompare(String(b.d))||String(a.id).localeCompare(String(b.id))});return{name:k,list:l,v:tot(l).v}}).sort(function(a,b){return b.v-a.v});
  var tt=tot(L),en=r2(tt.v),sa=r2(sai.reduce(function(a,g){return a+g.v},0)),so=cxSobra(ym),
- X={ym:ym,ent:ent,sai:sai,en:en,sa:sa,so:so,sd:r2(so+en-sa),q:tt.q,pend:r2(tot(L.filter(function(c){return !c.ok})).v),hasSo:cxHasSobra(ym),half:MODE!=='h'};
+ X={ym:ym,ent:ent,sai:sai,en:en,sa:sa,so:so,sd:r2(so+en-sa),q:tt.q,pend:r2(tot(L.filter(function(c){return !c.ok})).v),hasSo:cxHasSobra(ym),half:MODE!=='h',det:det};
  var pages=pdfLayout([],{fe:X,rf:ym+'-01',rt:ym+'-28',buyer:'',np:false,obs:cleanObs()});
  pvName='Fechamento '+monthName(ym)+'.pdf';pvU8=pdfBytes(pages);pvShow(pages,keep,st)}
 function makeAnualPdf(keep){
